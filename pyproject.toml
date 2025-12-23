@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "BSD-3-Clause"}
 authors = [
-    {name = "UC Berkeley Statistics", email = "consult@stat.berkeley.edu"}
+    {name = "Ryan Lovett", email = "rylo@berkeley.edu"}
 ]
 keywords = ["flask", "oidc", "openid-connect", "authentication", "oauth2"]
 classifiers = [
