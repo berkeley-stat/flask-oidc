@@ -351,3 +351,27 @@ Contributions are welcome! Please:
 2. Create a feature branch
 3. Make your changes
 4. Submit a pull request
+
+### Development Setup
+
+Install pre-commit hooks to automatically check code quality:
+
+```bash
+pip install pre-commit
+pre-commit install
+```
+
+The project uses [Ruff](https://github.com/astral-sh/ruff) for linting and formatting. Pre-commit will automatically run these checks before each commit.
+
+You can also run checks manually:
+
+```bash
+# Run linter
+ruff check .
+
+# Run linter with auto-fix
+ruff check --fix .
+
+# Run formatter
+ruff format .
+```
