@@ -53,7 +53,7 @@ Provider Examples:
 """
 
 from functools import wraps
-from flask import session, redirect, url_for, request, render_template_string
+from flask import session, redirect, url_for, request
 from authlib.integrations.flask_client import OAuth
 
 
