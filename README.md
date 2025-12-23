@@ -341,9 +341,3 @@ Contributions are welcome! Please:
 2. Create a feature branch
 3. Make your changes
 4. Submit a pull request
-
-## Support
-
-For issues and questions:
-- GitHub Issues: https://github.com/berkeley-stat/flask-oidc/issues
-- Email: consult@stat.berkeley.edu
