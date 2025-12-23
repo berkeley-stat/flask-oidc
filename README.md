@@ -40,8 +40,8 @@ oidc = FlaskOIDC(
     app,
     client_id='your_client_id',
     client_secret='your_client_secret',
-    oidc_server='https://your-provider.com',
-    base_url='https://yourapp.com'
+    oidc_server='https://auth.example.com',
+    base_url='https://app.example.com'
 )
 
 @app.route('/')
@@ -64,7 +64,7 @@ oidc = FlaskOIDC(
     client_id='your_google_client_id.apps.googleusercontent.com',
     client_secret='your_google_client_secret',
     oidc_server='https://accounts.google.com',
-    base_url='https://yourapp.com',
+    base_url='https://app.example.com',
     scopes=['openid', 'profile', 'email']
 )
 ```
@@ -76,9 +76,9 @@ oidc = FlaskOIDC(
     app,
     client_id='your_okta_client_id',
     client_secret='your_okta_client_secret',
-    oidc_server='https://your-domain.okta.com',
-    logout_redirect_url='https://your-domain.okta.com/oauth2/v1/logout',
-    base_url='https://yourapp.com',
+    oidc_server='https://dev-12345.okta.com',
+    logout_redirect_url='https://dev-12345.okta.com/oauth2/v1/logout',
+    base_url='https://app.example.com',
     scopes=['openid', 'profile', 'email', 'groups']
 )
 ```
@@ -90,8 +90,8 @@ oidc = FlaskOIDC(
     app,
     client_id='your_azure_client_id',
     client_secret='your_azure_client_secret',
-    oidc_server='https://login.microsoftonline.com/your-tenant-id/v2.0',
-    base_url='https://yourapp.com',
+    oidc_server='https://login.microsoftonline.com/12345678-1234-1234-1234-123456789abc/v2.0',
+    base_url='https://app.example.com',
     scopes=['openid', 'profile', 'email']
 )
 ```
@@ -103,10 +103,10 @@ oidc = FlaskOIDC(
     app,
     client_id='your_client_id',
     client_secret='your_client_secret',
-    oidc_server='https://auth.example.com',
+    oidc_server='https://auth.example.org',
     server_metadata_path='/custom/path/.well-known/openid-configuration',
-    logout_redirect_url='https://auth.example.com/logout',
-    base_url='https://yourapp.com',
+    logout_redirect_url='https://auth.example.org/logout',
+    base_url='https://app.example.com',
     scopes=['openid', 'profile', 'email', 'custom_scope']
 )
 ```
@@ -257,7 +257,7 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 oidc = FlaskOIDC(
     app,
     # ... other config ...
-    base_url='https://yourdomain.com/yourapp'  # Important: use the public URL
+    base_url='https://example.com/myapp'  # Important: use the public URL
 )
 ```
 
@@ -270,10 +270,10 @@ You need to register your application with your OIDC provider and obtain:
 2. Client Secret
 3. Allowed redirect URIs (must include your callback URL)
 
-**Example redirect URI:** `https://yourapp.com/oauth_callback`
+**Example redirect URI:** `https://app.example.com/oauth_callback`
 
 Make sure to register:
-- Production: `https://yourapp.com/oauth_callback`
+- Production: `https://app.example.com/oauth_callback`
 - Development: `http://localhost:5000/oauth_callback`
 
 ### Required Scopes
@@ -306,7 +306,7 @@ oidc = FlaskOIDC(
     app,
     client_id='dev_client_id',
     client_secret='dev_client_secret',
-    oidc_server='https://your-provider.com',
+    oidc_server='https://auth.example.com',
     # Don't set base_url for local dev
 )
 ```
