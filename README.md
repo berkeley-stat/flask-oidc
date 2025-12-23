@@ -1,6 +1,6 @@
 # Flask OIDC
 
-A generic, reusable OpenID Connect (OIDC) authentication library for Flask applications.
+A generic, reusable OpenID Connect (OIDC) authentication library for Flask applications, built on [Authlib](https://authlib.org/).
 
 ## Features
 
@@ -329,6 +329,16 @@ def test_login_required():
         rv = client.get('/protected')
         assert rv.status_code == 200
 ```
+
+## Built With
+
+This library is a Flask-specific wrapper around [Authlib](https://authlib.org/). Authlib handles the OAuth 2.0 and OIDC protocol implementation, while Flask OIDC provides:
+- Provider-agnostic configuration
+- Flask decorator patterns
+- Helper methods for common authorization patterns
+- Support for non-standard OIDC providers
+
+If you need lower-level control or want to use OIDC with a different Python framework, check out Authlib directly.
 
 ## License
 
